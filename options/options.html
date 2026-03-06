@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Auto Suggest — Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0a0b0f;
+      color: #e2e8f0;
+      min-height: 100vh;
+      padding: 48px 24px;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 120% 80% at 50% -20%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse 80% 50% at 100% 50%, rgba(168, 85, 247, 0.08) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 40px;
+      animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.35) 0%, rgba(168, 85, 247, 0.3) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: rgba(255, 255, 255, 0.98);
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+    }
+
+    h1 span {
+      background: linear-gradient(135deg, #a5b4fc, #c4b5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .version {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.35);
+      margin-left: auto;
+    }
+
+    .intro {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 24px;
+      font-size: 13px;
+      line-height: 1.65;
+      letter-spacing: 0.01em;
+      color: rgba(255, 255, 255, 0.65);
+      animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
+      opacity: 0;
+    }
+
+    .intro strong {
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 600;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 18px;
+      padding: 26px 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+      animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+    }
+
+    .card:nth-of-type(1) { animation-delay: 0.12s; }
+    .card:nth-of-type(2) { animation-delay: 0.18s; }
+    .card:nth-of-type(3) { animation-delay: 0.24s; }
+    .card:nth-of-type(4) { animation-delay: 0.3s; }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.4);
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 8px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      color: #f1f5f9;
+      font-family: inherit;
+      font-size: 14px;
+      letter-spacing: 0.01em;
+      outline: none;
+      transition: border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: rgba(99, 102, 241, 0.5);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+    }
+
+    input.error {
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+
+    .hint {
+      font-size: 11px;
+      letter-spacing: 0.02em;
+      color: rgba(255, 255, 255, 0.35);
+      margin-top: 6px;
+    }
+
+    .provider-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .provider-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .provider-btn {
+      padding: 12px 8px;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .provider-btn:hover {
+      border-color: rgba(99, 102, 241, 0.3);
+      color: rgba(255, 255, 255, 0.85);
+      background: rgba(99, 102, 241, 0.08);
+    }
+
+    .provider-btn.active {
+      border-color: rgba(99, 102, 241, 0.4);
+      background: rgba(99, 102, 241, 0.15);
+      color: #a5b4fc;
+    }
+
+    .ollama-fields {
+      display: block;
+    }
+
+    .api-fields {
+      display: none;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+      animation: fadeSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.36s forwards;
+      opacity: 0;
+    }
+
+    .save-btn {
+      flex: 1;
+      padding: 14px 20px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.4) 0%, rgba(168, 85, 247, 0.35) 100%);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .save-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 28px rgba(99, 102, 241, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .test-btn {
+      padding: 14px 22px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .test-btn:hover {
+      border-color: rgba(99, 102, 241, 0.35);
+      color: #a5b4fc;
+      background: rgba(99, 102, 241, 0.08);
+    }
+
+    .test-btn:disabled {
+      opacity: 0.5;
+      cursor: wait;
+    }
+
+    .status {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      min-height: 20px;
+      animation: fadeSlideUp 0.4s ease;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(99, 102, 241, 0.2);
+      color: #a5b4fc;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">A</div>
+      <h1>Auto <span>Suggest</span></h1>
+      <span class="version">v1.0.1</span>
+    </header>
+
+    <div class="intro">
+      <strong>Refined writing, everywhere.</strong> Choose your language model below. Auto Suggest will check grammar, suggest tone refinements, and offer completions in any text field — with the quality of a luxury editor.
+    </div>
+
+    <div class="card">
+      <div class="card-title">Language model</div>
+      <div class="provider-grid">
+        <button class="provider-btn active" data-provider="ollama">Ollama <span class="tag">Local</span></button>
+        <button class="provider-btn" data-provider="openai">OpenAI</button>
+        <button class="provider-btn" data-provider="anthropic">Anthropic</button>
+        <button class="provider-btn" data-provider="gemini">Gemini</button>
+        <button class="provider-btn" data-provider="groq">Groq</button>
+        <button class="provider-btn" data-provider="mistral">Mistral</button>
+        <button class="provider-btn" data-provider="openrouter">OpenRouter</button>
+        <button class="provider-btn" data-provider="together">Together</button>
+        <button class="provider-btn" data-provider="deepseek">DeepSeek</button>
+        <button class="provider-btn" data-provider="cohere">Cohere</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Configuration</div>
+
+      <div class="ollama-fields">
+        <div class="form-group">
+          <label for="ollamaUrl">Ollama server URL</label>
+          <input type="text" id="ollamaUrl" value="http://localhost:11434" />
+          <div class="hint">Default: http://localhost:11434 — runs locally, no API key required.</div>
+        </div>
+        <div class="form-group">
+          <label for="model">Model name</label>
+          <input type="text" id="model" placeholder="llama3.2" />
+          <div class="hint">Run <code>ollama list</code> in a terminal to see installed models.</div>
+        </div>
+      </div>
+
+      <div class="api-fields">
+        <div class="form-group">
+          <label for="apiKey">API key</label>
+          <input type="password" id="apiKey" placeholder="sk-..." />
+        </div>
+        <div class="form-group">
+          <label for="modelCloud">Model name</label>
+          <input type="text" id="modelCloud" placeholder="e.g. gpt-4o-mini, llama-3.3-70b-versatile, mistral-small, command-r-plus" />
+          <div class="hint">OpenRouter: use <code>provider/model</code> (e.g. openai/gpt-4o-mini). Others: see provider docs.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="save-btn" id="saveBtn">Save</button>
+      <button class="test-btn" id="testBtn">Test connection</button>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,61 @@
+{
+    "manifest_version": 3,
+    "name": "Auto Suggest",
+    "version": "1.0.1",
+    "description": "Real-time AI writing assistant — grammar checks, tone rewriting, and ghost autocomplete powered by local or cloud LLMs.",
+    "author": "Rogency",
+    "permissions": [
+        "storage",
+        "activeTab",
+        "scripting"
+    ],
+    "host_permissions": [
+        "<all_urls>"
+    ],
+    "content_security_policy": {
+        "extension_pages": "script-src 'self'; object-src 'self'"
+    },
+    "background": {
+        "scripts": [
+            "background/llm-service.js",
+            "background/worker.js"
+        ]
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "content/extractor.js",
+                "content/renderer.js",
+                "content/ui.js",
+                "content/injector.js"
+            ],
+            "run_at": "document_end"
+        }
+    ],
+    "options_ui": {
+        "page": "options/options.html",
+        "open_in_tab": true
+    },
+    "action": {
+        "default_icon": "icons/icon.svg",
+        "default_title": "Auto Suggest Options"
+    },
+    "icons": {
+        "48": "icons/icon.svg",
+        "96": "icons/icon.svg",
+        "128": "icons/icon.svg"
+    },
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "autosuggest@rogency.local",
+            "strict_min_version": "140.0",
+            "data_collection_permissions": {
+                "required": ["none"],
+                "optional": []
+            }
+        }
+    }
+}

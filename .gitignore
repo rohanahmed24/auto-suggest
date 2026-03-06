@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build / package
+*.zip
+*.xpi
+web-ext-artifacts/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Env / secrets (if ever used)
+.env
+.env.local
+*.pem
+
+# Logs
+*.log
+npm-debug.log*
+verde-market/
